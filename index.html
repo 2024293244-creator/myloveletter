@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year, My Love</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #651715;
+      --bg-dark: #4b100e;
+      --paper: #f7e5d4;
+      --ink: #651715;
+      --tile: #7c1f1c;
+      --tile-shadow: #47100e;
+      --muted: #9a5b56;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #7b1e1b, var(--bg) 60%, var(--bg-dark));
+      color: var(--ink);
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      display: flex;
+      justify-content: center;
+      padding: 24px 14px 48px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 420px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .screen {
+      display: none;
+      width: 100%;
+      animation: fadeIn 0.35s ease;
+    }
+    .screen.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Slot bar on intro screen */
+    .slot {
+      width: 94%;
+      height: 18px;
+      margin: 0 auto -6px;
+      background: #3d0d0b;
+      border-radius: 999px;
+      box-shadow: inset 0 3px 6px rgba(0,0,0,0.55);
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Zig-zag / postage-stamp paper card */
+    .paper {
+      background: var(--paper);
+      padding: 34px 24px 32px;
+      position: relative;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.35);
+      --zig: 10px;
+      -webkit-mask:
+        linear-gradient(90deg, transparent var(--zig), #000 var(--zig)) top / 100% calc(100% - var(--zig)) no-repeat,
+        conic-gradient(from -45deg at 50% var(--zig), #000 90deg, transparent 0) top / 20px var(--zig) repeat-x,
+        conic-gradient(from 135deg at 50% calc(100% - var(--zig)), #000 90deg, transparent 0) bottom / 20px var(--zig) repeat-x;
+      mask:
+        linear-gradient(#000, #000) center / calc(100% - 20px) 100% no-repeat,
+        conic-gradient(from 45deg at calc(100% - 10px) 50%, #000 90deg, transparent 0) right / 10px 20px repeat-y,
+        conic-gradient(from -135deg at 10px 50%, #000 90deg, transparent 0) left / 10px 20px repeat-y;
+    }
+
+    .paper-inner {
+      background: var(--paper);
+      padding: 28px 20px;
+      border-radius: 4px;
+      outline: 10px dashed var(--paper);
+      outline-offset: -4px;
+    }
+
+    .script-title {
+      font-family: "Pacifico", cursive;
+      font-size: 2rem;
+      line-height: 1.15;
+      text-align: center;
+      margin: 0 0 6px;
+      color: var(--ink);
+    }
+
+    .subtitle {
+      text-align: center;
+      font-style: italic;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin: 0 0 20px;
+    }
+
+    .letter-text {
+      font-size: 0.98rem;
+      line-height: 1.7;
+      text-align: center;
+      margin: 0 0 18px;
+    }
+
+    .star-btn {
+      display: grid;
+      place-items: center;
+      width: 52px;
+      height: 52px;
+      margin: 18px auto 0;
+      border: none;
+      border-radius: 50%;
+      background: var(--ink);
+      color: var(--paper);
+      font-size: 1.35rem;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.22);
+      transition: transform 0.15s ease;
+    }
+    .star-btn:active { transform: scale(0.92); }
+
+    /* Gifts 2027 Hub */
+    .gifts-head {
+      font-weight: 900;
+      font-size: 2.5rem;
+      letter-spacing: 0.04em;
+      text-align: center;
+      margin: 0;
+    }
+
+    .tile-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-top: 12px;
+    }
+
+    .tile {
+      aspect-ratio: 1 / 1;
+      border: none;
+      border-radius: 18px;
+      background: linear-gradient(160deg, #8b2521, var(--tile));
+      color: var(--paper);
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-weight: 900;
+      font-size: 3.1rem;
+      cursor: pointer;
+      box-shadow: 0 8px 0 var(--tile-shadow), 0 14px 24px rgba(0,0,0,0.25);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .tile:hover { transform: translateY(-2px); }
+    .tile:active {
+      transform: translateY(5px);
+      box-shadow: 0 3px 0 var(--tile-shadow);
+    }
+
+    .extra-btn {
+      width: 100%;
+      margin-top: 16px;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 18px;
+      background: var(--tile);
+      color: var(--paper);
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-weight: 800;
+      font-size: 0.92rem;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      box-shadow: 0 5px 0 var(--tile-shadow);
+      transition: transform 0.15s ease;
+    }
+    .extra-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 var(--tile-shadow);
+    }
+
+    /* Carousel */
+    .carousel-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .photo-frame {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      background: #e5cbb4;
+      border-radius: 6px;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .arrow-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: var(--ink);
+      color: var(--paper);
+      font-size: 1.1rem;
+      cursor: pointer;
+      z-index: 2;
+    }
+    .arrow-btn.prev { left: -12px; }
+    .arrow-btn.next { right: -12px; }
+
+    .caption {
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin: 12px 0 10px;
+      min-height: 2.4em;
+    }
+
+    .dots {
+      display: flex;
+      justify-content: center;
+      gap: 7px;
+      margin-bottom: 8px;
+    }
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: rgba(101, 23, 21, 0.25);
+    }
+    .dot.active { background: var(--ink); }
+
+    /* Bucket list */
+    .bucket-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .bucket-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--tile);
+      color: var(--paper);
+      padding: 10px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .bucket-actions {
+      display: flex;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .bucket-actions button {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: none;
+      font-weight: 800;
+      cursor: pointer;
+      background: var(--paper);
+      color: var(--ink);
+      opacity: 0.45;
+    }
+    .bucket-actions button.selected {
+      opacity: 1;
+      outline: 2px solid #fff;
+    }
+
+    /* Vinyl / Song view */
+    .player-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--tile);
+      color: var(--paper);
+      padding: 12px;
+      border-radius: 16px;
+      margin-bottom: 18px;
+    }
+
+    .vinyl {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--paper) 0 18%, #222 19% 42%, #3a3a3a 43%, #191919 70%, #2b2b2b 100%);
+      flex-shrink: 0;
+      animation: spin 6s linear infinite;
+      animation-play-state: paused;
+    }
+    .vinyl.playing { animation-play-state: running; }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .play-btn {
+      border: none;
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-weight: 700;
+      background: var(--paper);
+      color: var(--ink);
+      cursor: pointer;
+      margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <!-- 1. INTRO LETTER -->
+    <section id="screen-intro" class="screen active">
+      <div class="slot"></div>
+      <div class="paper">
+        <div class="paper-inner">
+          <h1 class="script-title">To my Honeybee,<br>Sayang Me Afwan !</h1>
+          <p class="letter-text">
+            Before you open this, I just want to remind you how much you mean to me and how grateful I am for having you in my life.
+          </p>
+          <button class="star-btn" onclick="go('screen-gifts')" aria-label="Open gifts">★</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. GIFTS 2027 HUB -->
+    <section id="screen-gifts" class="screen">
+      <div class="paper">
+        <div class="paper-inner">
+          <h2 class="gifts-head">Superfamily</h2>
+          <p class="subtitle">i love you over and over again</p>
+          <div class="tile-grid">
+            <button class="tile" onclick="go('screen-highlights')">2</button>
+            <button class="tile" onclick="go('screen-bucket')">0</button>
+            <button class="tile" onclick="go('screen-song')">2</button>
+            <button class="tile" onclick="go('screen-love-letter')">7</button>
+          </div>
+          <button class="extra-btn" onclick="go('screen-fav-him')">Favourite Pictures of Him ♡</button>
+          <button class="star-btn" onclick="go('screen-intro')" aria-label="Back">★</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. HIGHLIGHTS CAROUSEL -->
+    <section id="screen-highlights" class="screen">
+      <div class="paper">
+        <div class="paper-inner">
+          <h2 class="script-title">Highlights</h2>
+          <p class="subtitle">my favorite photos of us from 2026</p>
+          <div class="carousel-wrap">
+            <button class="arrow-btn prev" onclick="moveSlide('highlights', -1)" aria-label="Previous photo">‹</button>
+            <div class="photo-frame">
+              <img id="highlights-img" src="photo1.jpg" alt="Highlight photo" onerror="this.alt='Add photo1.jpg in the same folder';" />
+            </div>
+            <button class="arrow-btn next" onclick="moveSlide('highlights', 1)" aria-label="Next photo">›</button>
+          </div>
+          <p id="highlights-caption" class="caption"></p>
+          <div id="highlights-dots" class="dots"></div>
+          <button class="star-btn" onclick="go('screen-gifts')" aria-label="Back to gifts">★</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. BUCKET LIST -->
+    <section id="screen-bucket" class="screen">
+      <div class="paper">
+        <div class="paper-inner">
+          <h2 class="script-title">Our Wrapped 2026</h2>
+          <p class="subtitle">our spent time through out 2026</p>
+          <div id="bucket-list" class="bucket-list"></div>
+          <button class="star-btn" onclick="go('screen-gifts')" aria-label="Back to gifts">★</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SONG & LETTER -->
+    <section id="screen-song" class="screen">
+      <div class="paper">
+        <div class="paper-inner">
+          <h2 class="script-title">Happy New year, Sayang Me Afwan !</h2>
+          <p class="subtitle">play the song and read the letter</p>
+          <div class="player-card">
+            <div id="vinyl" class="vinyl"></div>
+            <div>
+              <div style="font-weight:700;font-size:0.95rem;">Our Song</div>
+              <button id="play-btn" class="play-btn" onclick="toggleAudio()">Play</button>
+              <audio id="audio" src="song.mp3"></audio>
+            </div>
+          </div>
+          <p class="letter-text">
+            YESS its Lesung Pipi By Raim Loade. i love how you refer this song to us <3  
+          </p>
+          <button class="star-btn" onclick="go('screen-gifts')" aria-label="Back to gifts">★</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. LOVE LETTER (Tile 7) -->
+    <section id="screen-love-letter" class="screen">
+      <div class="paper">
+        <div class="paper-inner">
+          <h2 class="script-title">My Love Letter</h2>
+          <p class="subtitle">for you, sayang me</p>
+          <p class="letter-text">
+            Dear Afwan, thank you for everything. In another timeline, I would recognise you right away by your perfume, sayang. Even in a crowded room, even after centuries have passed, even if the universe has rewritten our stories a thousand times, I think some part of me would still know it's you. Maybe in that universe, we wouldn't have to learn how to love each other through misunderstandings, jealousy, distance, and all the words we swallowed just to keep the peace. Maybe I wouldn't have to wonder whether I was enough for you, and you wouldn't have to wonder whether you were asking too much. We'd meet at the right time, with softer hearts and fewer scars. Perhaps we'd get to experience all the little things we once imagined: ordinary dates, silly arguments that end in laughter, quiet nights, and a lifetime of choosing each other. But in this universe, we're just two people trying to find our way through a story neither of us knows how to finish. And if the universe really does have countless timelines, I hope there's one where I don't have to miss you while you're still somewhere in the world. One where I can simply turn around, find you beside me, and say, "There you are, sayang. I've been looking for you."
+          </p>
+          <p class="letter-text">
+            No matter what 2027 brings, I still choose you—over and over again.
+          </p>
+          <p class="subtitle" style="margin-bottom:0;">I love you always ♡</p>
+          <button class="star-btn" onclick="go('screen-gifts')" aria-label="Back to gifts">★</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. FAVOURITE PICTURES OF HIM (4 photos) -->
+    <section id="screen-fav-him" class="screen">
+      <div class="paper">
+        <div class="paper-inner">
+          <h2 class="script-title">Favs of You</h2>
+          <p class="subtitle">my 4 favorite pictures of him</p>
+          <div class="carousel-wrap">
+            <button class="arrow-btn prev" onclick="moveSlide('fav', -1)" aria-label="Previous photo">‹</button>
+            <div class="photo-frame">
+              <img id="fav-img" src="fav1.jpg" alt="Favourite photo of him" onerror="this.alt='Add fav1.jpg in the same folder';" />
+            </div>
+            <button class="arrow-btn next" onclick="moveSlide('fav', 1)" aria-label="Next photo">›</button>
+          </div>
+          <p id="fav-caption" class="caption"></p>
+          <div id="fav-dots" class="dots"></div>
+          <button class="star-btn" onclick="go('screen-gifts')" aria-label="Back to gifts">★</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function go(id) {
+      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Carousels data (replace filenames & captions)
+    const galleries = {
+      highlights: {
+        index: 0,
+        items: [
+          { src: "photo1.jpg", caption: "god i love the way you look at me - guess what song hihi" },
+          { src: "photo2.jpg", caption: "Our first meet up after 2months long distance. also sayang birthday celebration" },
+          { src: "photo3.jpg", caption: "WE GOT TO GO TO ZOO TGT - i love everything about that day" },
+          { src: "photo4.jpg", caption: "Dinasour Date - thankyou fulfill my inner child sayang" },
+          { src: "photo5.jpg", caption: "DOOMSDAY DATE - me with puffy eyes, im glad i get to love marvel because of you" }
+        ]
+      },
+      fav: {
+        index: 0,
+        items: [
+          { src: "fav1.jpg", caption: "1/4 — Sayang look so handsome here aww love you" },
+          { src: "fav2.jpg", caption: "2/4 — i love your smile here" },
+          { src: "fav3.jpg", caption: "3/4 — picture of you that i take that im so in love with bcs that day is so meaningfull to me" },
+          { src: "fav4.jpg", caption: "4/4 — I LOVE THIS PICTURE SO CUTE SO HENSEM HEHEHE" }
+        ]
+      }
+    };
+
+    function renderGallery(key) {
+      const g = galleries[key];
+      const item = g.items[g.index];
+      document.getElementById(`${key}-img`).src = item.src;
+      document.getElementById(`${key}-caption`).textContent = item.caption;
+      const dots = document.getElementById(`${key}-dots`);
+      dots.innerHTML = g.items.map((_, i) =>
+        `<span class="dot ${i === g.index ? "active" : ""}"></span>`
+      ).join("");
+    }
+
+    function moveSlide(key, delta) {
+      const g = galleries[key];
+      g.index = (g.index + delta + g.items.length) % g.items.length;
+      renderGallery(key);
+    }
+
+    renderGallery("highlights");
+    renderGallery("fav");
+
+    // Bucket list data (edit items freely)
+    const goals = [
+      "Birthday celebration sayang on 25/09",
+      "Morning Jog together",
+      "Countless briskwalk together at night",
+      "Waterfront date naik moto hihihi",
+      "Taking picture together when i use full uniform",
+      "We have our first karoke date tgt",
+      "Food hunting ofcourse - hihi i miss gepuk w u",
+      "Our First Official Date - Dinasour day yey",
+      "Our first Photobooth too",
+      "Lego date at Taman - i miss playground with you",
+      "Accompany you pergi gigi appoiment hihi",
+      "Jong Crocodile with youu, i had so much fun with youu - my fav",
+      "DOOMSDAY DATE !!!"
+    ];
+    const state = {};
+
+    function renderBucket() {
+      const wrap = document.getElementById("bucket-list");
+      wrap.innerHTML = goals.map((goal, i) => {
+        const val = state[i] || "";
+        return `
+          <div class="bucket-item">
+            <span>${goal}</span>
+            <div class="bucket-actions">
+              <button class="${val === "yes" ? "selected" : ""}" onclick="setGoal(${i}, 'yes')">✓</button>
+              <button class="${val === "no" ? "selected" : ""}" onclick="setGoal(${i}, 'no')">✕</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function setGoal(i, val) {
+      state[i] = state[i] === val ? "" : val;
+      renderBucket();
+    }
+    renderBucket();
+
+    // Audio & vinyl toggle
+    function toggleAudio() {
+      const audio = document.getElementById("audio");
+      const vinyl = document.getElementById("vinyl");
+      const btn = document.getElementById("play-btn");
+      if (audio.paused) {
+        audio.play().catch(() => {});
+        vinyl.classList.add("playing");
+        btn.textContent = "Pause";
+      } else {
+        audio.pause();
+        vinyl.classList.remove("playing");
+        btn.textContent = "Play";
+      }
+    }
+  </script>
+</body>
+</html>
